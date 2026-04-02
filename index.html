@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>DesertVision AI</title>
+</head>
+<body>
+
+<h1>🌵 DesertVision AI</h1>
+
+<!-- ✅ ONLY ONE FORM -->
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="image" required>
+    <button type="submit">Upload & Segment</button>
+</form>
+
+{% if input_image %}
+    <hr>
+
+    <h2>Input Image</h2>
+    <img src="{{ url_for('uploaded_file', filename=input_image) }}" width="300">
+
+    <h2>Segmented Output + Path</h2>
+    <img src="{{ url_for('output_file', filename=output_image) }}" width="300">
+
+    <p>
+        🟩 Trees | 🟫 Desert | ⬜ Road | 🟤 Rocks | 🔵 Path
+    </p>
+{% endif %}
+
+<hr>
+
+<h2>🎥 Live AI Navigation (Fast)</h2>
+<img src="{{ url_for('video') }}" width="500">
+
+</body>
+</html>
